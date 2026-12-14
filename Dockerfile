@@ -42,11 +42,11 @@ RUN /venv/bin/python3 -m pip install --no-cache-dir gunicorn gevent
 RUN pip3 install --force-reinstall numpy==2.3.5
 
 # install pygeoapi==0.23.3 from GitHub
-RUN pip3 install --no-cache-dir https://github.com/geopython/pygeoapi/archive/refs/tags/0.24.0.zip
+RUN pip3 install --no-cache-dir https://github.com/geopython/pygeoapi/archive/refs/tags/0.25.0.zip
 
 # install WMO software
 RUN pip3 install --no-cache-dir \
-    https://github.com/World-Meteorological-Organization/pywis-topics/archive/refs/tags/0.3.5.zip \
+    https://github.com/World-Meteorological-Organization/pywis-topics/archive/refs/tags/0.5.1.zip \
     https://github.com/World-Meteorological-Organization/pywcmp/archive/refs/tags/0.14.5.zip \
     https://github.com/wmo-cop/pyoscar/archive/refs/tags/0.9.0.zip
 
