@@ -41,7 +41,7 @@ services:
     mem_limit: 1g
     memswap_limit: 1g
     restart: always
-    image: mlimper/wis2box-management:
+    image: ghcr.io/world-meteorological-organization/wis2box-management:latest
     env_file:
       - test.env
     volumes:
