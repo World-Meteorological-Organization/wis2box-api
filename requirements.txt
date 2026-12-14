@@ -11,7 +11,7 @@ paho-mqtt
 pygeometa
 pymetdecoder==0.1.6
 synop2bufr==0.8.1
-csv2bufr==0.8.8
+csv2bufr==0.9.0
 minio==7.2.7
 bufr2geojson==0.7.1
 geopy==2.4.1
