@@ -555,7 +555,7 @@ def test_mappings_info():
         "templates": [
             {
                 "id": "/data/wis2box/mappings/my_csv2bufr_mappings.json",
-                "title": "my_csv2bufr_mappings"
+                "title": "my-custom-template"
             },
             {
                 "id": "climat-template",
