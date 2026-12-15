@@ -563,7 +563,7 @@ def test_mappings_info():
             },
             {
                 "id": "daycli-template",
-                "title": "DayCLI"
+                "title": "DayCLI (307075)"
             },
             {
                 "id": "daycli-307095",
