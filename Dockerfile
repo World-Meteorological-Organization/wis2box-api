@@ -32,7 +32,7 @@ RUN apt-get update -y && apt-get install cron curl python3-pip git unzip -y
 RUN apt-get update -y && \
     # upgrades
     apt-get install -y --only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin && \
-    apt-get install -y --no-install-recommends \
+    apt-get install -y --no-install-recommends libudunits2-0 libeccodes-data \
     python3-gdal libudunits2-dev dos2unix wget && \
     rm -rf /var/lib/apt/lists/*
 
