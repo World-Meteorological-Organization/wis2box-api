@@ -366,7 +366,7 @@ def test_csv2bufr():
         'messages published': 1,
         'data_items': [
             {
-                'data': 'QlVGUgABgAQAABYAAAAAAAAAAAJuHgAH5gMfAAAAAAALAAABgMGWx2AAAVMABOIAAAMTUwMTUAAAAAAAAAAAAAAB4H//////////////////////////+vzG+ABpHZUm5gfCNGEap///////////////////////////+du////////+CZAB9P/3R3cw+h////////////////////////////////////////////////8wiAAX//////////Af////gP////////////////////////////////////+AyP//////////////////////////+J/YPAPff2DwGT4goBadMCgN3//////////////////////////////////////////A+j/f/AMH/QDZ/oBQf0AYH6AHP////////////////////////////////////////////////////////////////////////////////////8A3Nzc3', # noqa
+                'data': 'QlVGUgABgAQAABYAAAAAAAAAAAJuHgAH5gMfAAAAAAALAAABgMGWx2AAAVMABOIAAAMTUwMTUAAAAAAAAAAAAAAB4H//////////////////////////+vzG+ABpHZUm5gfCNGEap///////////////////////////+du////////+CZAB9P/3R3cw+h////////////////////////////////////////////////8wiAAX//////////Af////gP////////////////////////////////////+AyP//////////////////////gfR/+J/YPAPff2DwGT4goBadMCgN3//////////////////////////////////////////AMj/f/AMH/QDZ/oBQf0AYH6AHP////////////////////////////////////////////////////////////////////////////////////8A3Nzc3', # noqa
                 'filename': 'WIGOS_0-20000-0-15015_20220331T000000.bufr4',
                 '_meta': {
                     'id': 'WIGOS_0-20000-0-15015_20220331T000000',
@@ -555,7 +555,7 @@ def test_mappings_info():
         "templates": [
             {
                 "id": "/data/wis2box/mappings/my_csv2bufr_mappings.json",
-                "title": "my_csv2bufr_mappings"
+                "title": "my-custom-template"
             },
             {
                 "id": "climat-template",
@@ -563,7 +563,11 @@ def test_mappings_info():
             },
             {
                 "id": "daycli-template",
-                "title": "DayCLI"
+                "title": "DayCLI (307075)"
+            },
+            {
+                "id": "daycli-307095",
+                "title": "DayCLI (307095)"
             },
             {
                 "id": "CampbellAfrica-v1-template",

@@ -11,9 +11,9 @@ paho-mqtt
 pygeometa
 pymetdecoder==0.1.6
 synop2bufr==0.8.1
-csv2bufr==0.8.8
+csv2bufr==0.9.0
 minio==7.2.7
-bufr2geojson==0.7.1
+bufr2geojson==0.7.2
 geopy==2.4.1
 shapely==2.1.1
 matplotlib==3.9.2

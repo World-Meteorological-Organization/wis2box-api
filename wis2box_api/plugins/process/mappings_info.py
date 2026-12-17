@@ -105,21 +105,10 @@ class MappingsInfoProcessor(BaseProcessor):
             for template in c2bt.list_templates().values():
                 LOGGER.info(template)
                 id_ = template['path']
-                title = template['path']
+                title = template['label']
                 if '/opt/csv2bufr/templates/' in id_:
                     id_ = id_.replace('/opt/csv2bufr/templates/', '').replace('.json', '') # noqa
-                # to ensure backward compatibility with existing titles
-                if title.find('aws-template') != -1:
-                    title = 'AWS (GBON minimal)'
-                elif title.find('daycli-template') != -1:
-                    title = 'DayCLI'
-                elif title.find('climat-template') != -1:
-                    title = 'CLIMAT'
-                elif title.find('Climsoft-hourly') != -1:
-                    title = 'Climsoft hourly'
-                elif title.find('CampbellAfrica-v1-template') != -1:
-                    title = 'CampbellAfrica-v1 (pilot-2021)'
-                else:
+                if not title:
                     # extract title from filename
                     title = id_.split('/')[-1].replace('.json', '')
                 templates.append({

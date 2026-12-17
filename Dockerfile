@@ -18,7 +18,7 @@
 # under the License.
 #
 ###############################################################################
-FROM ghcr.io/world-meteorological-organization/dim_eccodes_baseimage:noble_eccodes-2.47
+FROM ghcr.io/world-meteorological-organization/dim_eccodes_baseimage:noble_eccodes-2.48
 
 ENV PYGEOAPI_CONFIG=/data/wis2box/config/pygeoapi/local.config.yml
 ENV PYGEOAPI_OPENAPI=/data/wis2box/config/pygeoapi/local.openapi.yml
@@ -30,9 +30,9 @@ WORKDIR /root
 RUN apt-get update -y && apt-get install cron curl python3-pip git unzip -y
 # fix CVE-2026-109518 then install gdal and other dependencies
 RUN apt-get update -y && \
-    # upgrade apt packages to fix CVE-2026-109518
-    apt-get install -y --only-upgrade apt libapt-pkg6.0t64 && \
-    apt-get install -y --no-install-recommends \
+    # upgrades
+    apt-get install -y --only-upgrade apt libapt-pkg6.0t64 libc6 libc-bin && \
+    apt-get install -y --no-install-recommends libudunits2-0 libeccodes-data \
     python3-gdal libudunits2-dev dos2unix wget && \
     rm -rf /var/lib/apt/lists/*
 
@@ -42,11 +42,11 @@ RUN /venv/bin/python3 -m pip install --no-cache-dir gunicorn gevent
 RUN pip3 install --force-reinstall numpy==2.3.5
 
 # install pygeoapi==0.23.3 from GitHub
-RUN pip3 install --no-cache-dir https://github.com/geopython/pygeoapi/archive/refs/tags/0.24.0.zip
+RUN pip3 install --no-cache-dir https://github.com/geopython/pygeoapi/archive/refs/tags/0.25.0.zip
 
 # install WMO software
 RUN pip3 install --no-cache-dir \
-    https://github.com/World-Meteorological-Organization/pywis-topics/archive/refs/tags/0.3.5.zip \
+    https://github.com/World-Meteorological-Organization/pywis-topics/archive/refs/tags/0.5.1.zip \
     https://github.com/World-Meteorological-Organization/pywcmp/archive/refs/tags/0.14.5.zip \
     https://github.com/wmo-cop/pyoscar/archive/refs/tags/0.9.0.zip
 
@@ -70,7 +70,7 @@ RUN cd /app \
     && chmod +x /app/docker/es-entrypoint.sh /app/docker/wait-for-elasticsearch.sh
 
 # Install Supercronic for job management
-RUN curl -fsSLO "https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64" && \
+RUN curl -fsSLO "https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64" && \
     chmod +x supercronic-linux-amd64 && \
     mv supercronic-linux-amd64 /usr/local/bin/supercronic
 
