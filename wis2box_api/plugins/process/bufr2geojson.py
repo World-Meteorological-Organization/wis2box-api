@@ -27,7 +27,8 @@ import requests
 from pygeoapi.process.base import BaseProcessor
 from bufr2geojson import transform as as_geojson
 
-from wis2box_api.wis2box.env import STORAGE_PUBLIC_URL, STORAGE_SOURCE
+from wis2box_api.wis2box.env import (STORAGE_PUBLIC, STORAGE_PUBLIC_URL,
+                                     STORAGE_SOURCE)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -113,7 +114,7 @@ class Bufr2geojsonProcessor(BaseProcessor):
                 # replace the public URL with the internal minio URL
                 LOGGER.debug('Replacing STORAGE_PUBLIC_URL with internal storage URL')  # noqa
                 # replace the public URL with the internal storage URL
-                data_url = data_url.replace(STORAGE_PUBLIC_URL, f'{STORAGE_SOURCE}/wis2box-public')  # noqa
+                data_url = data_url.replace(STORAGE_PUBLIC_URL, f'{STORAGE_SOURCE}/{STORAGE_PUBLIC}')  # noqa
                 LOGGER.debug(f'Executing bufr2geojson on: {data_url}')
                 # read the data from the URL
                 result = requests.get(data_url)
